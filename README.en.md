@@ -6,7 +6,7 @@
 
 **Your passwords stay on your computer**
 
-No server, no account, no sync. The Mac and Windows apps open the same vault file.
+No server, no account. The Mac and Windows apps open the same vault file, and you can keep that file in a folder such as iCloud Drive to share it between computers (the folder service does the syncing; Keystead itself stays offline).
 
 ### [Download →](https://github.com/leeahwi/keystead/releases/latest)
 
@@ -57,14 +57,14 @@ No server, no account, no sync. The Mac and Windows apps open the same vault fil
 Someone could re-upload Keystead with malware inside, so every release ships `SHA256SUMS` and its signature `SHA256SUMS.sig`. Put the downloaded files in one folder, get this repository (**Code → Download ZIP** or `git clone`), and run:
 
 ```sh
-scripts/verify-release.sh ~/Downloads/keystead-v0.9.1
+scripts/verify-release.sh ~/Downloads/keystead-v0.10.0
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.9.1
+powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.0
 ```
 
-If it prints `모두 확인했습니다` (all verified), the files are genuine. A file it couldn't check, or one that isn't in the list, makes it fail. From v0.9.0 the signed list also carries the version, so it fails when that differs from the folder name (`keystead-v0.9.1`) or the version you pass as the second argument: an older release can't be passed off as the latest. Public keys are in [.github/release-signing/](.github/release-signing/):
+If it prints `모두 확인했습니다` (all verified), the files are genuine. A file it couldn't check, or one that isn't in the list, makes it fail. From v0.9.0 the signed list also carries the version, so it fails when that differs from the folder name (`keystead-v0.10.0`) or the version you pass as the second argument: an older release can't be passed off as the latest. Public keys are in [.github/release-signing/](.github/release-signing/):
 
 | Key | Fingerprint | Releases |
 | --- | --- | --- |

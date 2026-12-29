@@ -62,14 +62,14 @@
 누군가 악성코드를 넣은 Keystead를 다른 곳에 올릴 수 있어서 릴리스마다 파일 해시 목록 `SHA256SUMS`와 그 서명 `SHA256SUMS.sig`를 함께 올려요. 받은 파일을 한 폴더에 모으고 이 저장소를 받아(초록 **Code → Download ZIP** 또는 `git clone`) 확인 스크립트를 실행해 보세요.
 
 ```sh
-scripts/verify-release.sh ~/Downloads/keystead-v0.9.1
+scripts/verify-release.sh ~/Downloads/keystead-v0.10.0
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.9.1
+powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.0
 ```
 
-`모두 확인했습니다`가 나오면 진짜예요. 확인하지 못한 파일이나 목록에 없는 파일이 있으면 실패로 알려요. v0.9.0부터는 서명된 목록 안에 버전도 적혀 있어서, 폴더 이름(`keystead-v0.9.1`)이나 두 번째 인자로 준 버전과 다르면 실패해요. 예전 판을 최신이라고 속여 내밀 수 없어요. 공개 키는 [.github/release-signing/](.github/release-signing/)에 있어요.
+`모두 확인했습니다`가 나오면 진짜예요. 확인하지 못한 파일이나 목록에 없는 파일이 있으면 실패로 알려요. v0.9.0부터는 서명된 목록 안에 버전도 적혀 있어서, 폴더 이름(`keystead-v0.10.0`)이나 두 번째 인자로 준 버전과 다르면 실패해요. 예전 판을 최신이라고 속여 내밀 수 없어요. 공개 키는 [.github/release-signing/](.github/release-signing/)에 있어요.
 
 | 키 | 지문 | 쓰는 판 |
 | --- | --- | --- |
@@ -146,6 +146,7 @@ powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\D
 - 비상 키트 보기 (비밀번호를 한 번 더 물어요)
 - 휴대폰 코드 다시 등록 (휴대폰을 바꿀 때)
 - 예전 상태로 되돌리기, 금고 파일 따로 저장
+- 금고 파일 위치 (iCloud Drive 같은 폴더에 두면 두 컴퓨터가 같은 금고를 써요)
 - 스페이스 이름 · 색
 
 </details>
@@ -156,7 +157,7 @@ powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\D
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-where-dark.webp">
-  <img src="site/assets/shots/diagram-where.webp" alt="무엇이 어디에 있나요: 머릿속에 마스터 비밀번호, 종이 한 장에 비밀 키, 휴대폰에 인증 앱. 이 컴퓨터에 Keystead 앱 · 잠긴 금고 파일 · 백업 10개 · 키체인. 서버 · 계정 · 동기화는 없어요">
+  <img src="site/assets/shots/diagram-where.webp" alt="무엇이 어디에 있나요: 머릿속에 마스터 비밀번호, 종이 한 장에 비밀 키, 휴대폰에 인증 앱. 이 컴퓨터에 Keystead 앱 · 잠긴 금고 파일 · 백업 10개 · 키체인. 서버와 계정은 없어요. 클라우드 폴더는 내가 고를 때만 금고 파일이나 사본을 둬요">
 </picture>
 
 **금고는 이렇게 열려요.** 마스터 비밀번호와 비밀 키가 함께 있어야 열쇠가 나오고 앱은 휴대폰 코드까지 맞아야 내용을 보여 줘요. 휴대폰 코드는 앱이 하는 확인이라, 파일 · 비밀번호 · 비밀 키를 모두 가진 사람까지 막지는 못해요.

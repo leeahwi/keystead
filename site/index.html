@@ -58,7 +58,7 @@
       <div class="cta">
         <a class="btn primary" href="https://github.com/leeahwi/keystead/releases/latest">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
-          내려받기 <small>0.9.1</small>
+          내려받기 <small>0.10.0</small>
         </a>
         <div class="line" role="img" aria-label="빠른 검색 예: 어느 앱에서든 ⇧⌥Space를 누르고 ‘git’을 치면, ↵ 한 번으로 GitHub 비밀번호가 복사돼요" data-line='[["git","GitHub 비밀번호 복사 ↵"],["aws","AWS 콘솔 비밀번호 복사 ↵"],["fig","Figma 비밀번호 복사 ↵"]]'>
           <kbd aria-hidden="true">⇧⌥Space</kbd>
@@ -357,7 +357,7 @@
         </div>
         <div class="tabpanel" id="p-where" role="tabpanel" aria-labelledby="b-where">
           <h3 class="tab-title">어디에 있나요</h3>
-          <div class="diagram"><picture><source data-dark srcset="assets/shots/diagram-where-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/diagram-where.webp" width="2400" height="940" loading="lazy" alt="무엇이 어디에 있나요: 머릿속에 마스터 비밀번호, 종이 한 장에 비밀 키, 휴대폰에 인증 앱. 이 컴퓨터에 Keystead 앱 · 잠긴 금고 파일 · 백업 10개 · 키체인. 서버 · 계정 · 동기화는 없고, USB나 클라우드 폴더에는 직접 복사할 때만 잠긴 사본이 가요"></picture></div>
+          <div class="diagram"><picture><source data-dark srcset="assets/shots/diagram-where-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/shots/diagram-where.webp" width="2400" height="940" loading="lazy" alt="무엇이 어디에 있나요: 머릿속에 마스터 비밀번호, 종이 한 장에 비밀 키, 휴대폰에 인증 앱. 이 컴퓨터에 Keystead 앱 · 잠긴 금고 파일 · 백업 10개 · 키체인. 서버 · 계정은 없고, USB나 클라우드 폴더에는 내가 고를 때만 잠긴 금고 파일이나 사본이 가요"></picture></div>
           <p>열쇠는 머릿속 · 종이 · 휴대폰에 나눠 두고, 금고 파일은 이 컴퓨터에만 있어요. USB나 클라우드 폴더에는 내가 직접 복사할 때만 잠긴 사본이 가요.</p>
         </div>
         <div class="tabpanel" id="p-backup" role="tabpanel" aria-labelledby="b-backup" hidden>
@@ -394,7 +394,7 @@
         <h2 id="faq-title">자주 묻는 것</h2>
       </div>
       <div class="faq reveal">
-        <details><summary>Mac과 Windows에서 같이 쓸 수 있어요?</summary><p>두 앱이 같은 금고 파일을 열어요. 다만 동기화는 없어서 파일을 직접 옮겨야 해요. 두 컴퓨터에서 같은 파일을 따로 고치면 합쳐 주지 않아요.</p></details>
+        <details><summary>Mac과 Windows에서 같이 쓸 수 있어요?</summary><p>두 앱이 같은 금고 파일을 열어요. 설정의 ‘금고 파일 위치’에서 iCloud Drive 같은 폴더를 고르면 두 컴퓨터가 같은 파일을 써요. 올리고 받는 일은 iCloud가 하고, Keystead는 인터넷을 쓰지 않아요. 비밀 키는 컴퓨터마다 한 번씩 입력해요. 인터넷이 끊긴 두 컴퓨터에서 따로 고치면 합쳐 주지 않아요.</p></details>
         <details><summary>처음 열 때 왜 경고가 나와요?</summary><p>아직 Apple 공증과 Windows 코드 서명이 없어서 처음 한 번은 OS가 막아요. 대신 릴리스마다 파일 해시에 서명해 두었어요. 아래 내려받기에서 받은 파일이 진짜인지 직접 확인할 수 있어요.</p></details>
         <details><summary>Windows 앱은 확인을 마쳤어요?</summary><p>Windows 서버에서 빌드와 파일 호환까지 확인했지만, 실제 Windows PC에서는 아직 돌려 보지 않았어요. 0.8.0의 빠른 검색 창과 Windows Hello도 마찬가지예요. 써 보다가 이상한 점이 보이면 <a href="https://github.com/leeahwi/keystead/issues">이슈</a>로 알려 주세요.</p></details>
         <details><summary>새 판은 어떻게 알아요?</summary><p>앱이 스스로 업데이트를 확인하지 않아요. 새 판은 GitHub 릴리스에 올라오고, 무엇이 바뀌었는지는 <a href="https://github.com/leeahwi/keystead/releases">릴리스 노트</a>에 적어요. 0.8.0도 금고 파일 형식은 그대로예요.</p></details>
@@ -414,7 +414,7 @@
       <div class="downloads">
         <div class="dl reveal">
           <h3>Mac</h3>
-          <p class="meta">0.9.1 · macOS 14 이상 · <code>Keystead-v0.9.1-macOS.dmg</code></p>
+          <p class="meta">0.10.0 · macOS 14 이상 · <code>Keystead-v0.10.0-macOS.dmg</code></p>
           <ol>
             <li>DMG를 열고 <strong>Keystead</strong>를 응용 프로그램 폴더로 끌어다 놓아요.</li>
             <li>Finder에서 Keystead를 <strong>우클릭 → 열기</strong>를 눌러요. 처음 한 번만 하면 돼요.</li>
@@ -423,7 +423,7 @@
         </div>
         <div class="dl reveal">
           <h3>Windows</h3>
-          <p class="meta">0.9.1 · Windows 10/11 · <code>Keystead_0.9.1_x64-setup.exe</code></p>
+          <p class="meta">0.10.0 · Windows 10/11 · <code>Keystead_0.10.0_x64-setup.exe</code></p>
           <ol>
             <li><code>setup.exe</code>를 실행해요.</li>
             <li>SmartScreen이 뜨면 <strong>추가 정보 → 실행</strong>을 눌러요.</li>
@@ -436,9 +436,9 @@
         <summary>받은 파일이 진짜인지 확인하기(권장)</summary>
         <div class="inner">
           <p>누군가 악성코드를 넣은 Keystead를 다른 곳에 올릴 수 있어서, 릴리스마다 파일 해시 목록 <code>SHA256SUMS</code>와 그 서명 <code>SHA256SUMS.sig</code>를 함께 올려요. 받은 파일을 한 폴더에 모으고 저장소의 <a href="https://github.com/leeahwi/keystead/tree/main/scripts">확인 스크립트</a>를 실행해 보세요.</p>
-          <pre><code>scripts/verify-release.sh ~/Downloads/keystead-v0.9.1</code></pre>
-          <pre><code>powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.9.1</code></pre>
-          <p><code>모두 확인했습니다</code>가 나오면 진짜예요. 서명된 목록에 적힌 버전이 폴더 이름(<code>keystead-v0.9.1</code>)과 다르면 실패해서, 예전 판을 최신이라고 속일 수 없어요. 공개 키는 <a href="https://github.com/leeahwi/keystead/tree/main/.github/release-signing">.github/release-signing</a>에 있어요.</p>
+          <pre><code>scripts/verify-release.sh ~/Downloads/keystead-v0.10.0</code></pre>
+          <pre><code>powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.0</code></pre>
+          <p><code>모두 확인했습니다</code>가 나오면 진짜예요. 서명된 목록에 적힌 버전이 폴더 이름(<code>keystead-v0.10.0</code>)과 다르면 실패해서, 예전 판을 최신이라고 속일 수 없어요. 공개 키는 <a href="https://github.com/leeahwi/keystead/tree/main/.github/release-signing">.github/release-signing</a>에 있어요.</p>
           <div class="scroll-x">
             <table class="t keys">
               <thead><tr><th scope="col">키</th><th scope="col">지문</th><th scope="col">쓰는 판</th></tr></thead>
@@ -495,7 +495,7 @@
     </div>
     <div class="legal">
       <span>앱은 <a href="https://github.com/leeahwi/keystead/blob/main/LICENSE">Apache License 2.0</a>을 따라요</span>
-      <span>Mac · Windows 0.9.1</span>
+      <span>Mac · Windows 0.10.0</span>
     </div>
   </div>
 </footer>
