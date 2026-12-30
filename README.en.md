@@ -6,98 +6,168 @@
 
 **Your passwords stay on your computer**
 
-No server, no account. The Mac and Windows apps open the same vault file, and you can keep that file in a folder such as iCloud Drive to share it between computers (the folder service does the syncing; Keystead itself stays offline).
-
 ### [Download →](https://github.com/leeahwi/keystead/releases/latest)
 
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-1c1c1e)
-![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-1c1c1e)
-![AES-256-GCM · Argon2id](https://img.shields.io/badge/AES--256--GCM-Argon2id-178046)
+macOS 14+ · Windows 10/11
 
-[Website](https://leeahwi.github.io/keystead/en/) · [How it protects you](#how-it-protects-you) · [Backup and moving](#backup-move-restore) · [한국어](README.md) · **English**
+[Website](https://leeahwi.github.io/keystead/en/) · [한국어](README.md) · **English**
 
 </div>
 
 <br>
 
-<img src="site/assets/shots/main.webp" alt="Keystead main window: the ‘전체’ (all) menu, search and filter chips over the list, time left and lock at the bottom; the GitHub entry with one blue copy-password button, then username, one-time code and open-site">
+<img src="site/assets/shots/main.webp" alt="Keystead main window: the list of entries on the left; on the right the selected entry with a copy-password button, username and one-time code">
 
-<sub>Real app windows with example data. The app UI is in Korean.</sub>
+<sub>Example data. The app UI is in Korean.</sub>
 
 ## Why Keystead
 
-- **Nothing leaves your computer.** The vault is one encrypted file on your machine. No server means no server to breach.
-- **A leaked file won't open.** It needs both the master password and the Secret Key, and the app also asks for the phone code.
-- **Two or three letters, and it's copied.** Press <kbd>⇧⌥Space</kbd> in any app, type, hit <kbd>↵</kbd>. If it's locked, unlock it right there.
+- **Nothing leaves your computer.** No server, no account.
+- **The file alone won't open.** It needs both the master password and the Secret Key.
+- **Copy in seconds.** Press <kbd>⇧⌥Space</kbd>, type two or three letters, hit <kbd>↵</kbd>.
 
-| | Needed to open | Where it lives |
-| :---: | --- | --- |
-| **1** | Master password | Your head |
-| **2** | Secret Key (128-bit, starts with `SV1-`) | This computer's Keychain, plus one sheet of paper |
-| **3** | 6-digit code | The authenticator app on your phone |
+<img src="site/assets/gifs/quick-search.gif" width="480" alt="Quick search: open it with the shortcut, type a few letters and press Enter to copy the password">
 
-## Get started in 3 minutes
+## Get started
 
-**1. Download** the file for your OS from the [latest release](https://github.com/leeahwi/keystead/releases/latest).
+1. Download from the [latest release](https://github.com/leeahwi/keystead/releases/latest): `.dmg` for Mac, `setup.exe` for Windows.
+2. The OS blocks the first launch. On Mac, right-click → **Open**. On Windows, **More info → Run anyway**.
+3. Finish the three setup steps below.
 
-| | File | How |
-| --- | --- | --- |
-| **macOS 14+** | `Keystead-<version>-macOS.dmg` | Open it and drag `Keystead` to `Applications` |
-| **Windows 10/11** | `Keystead_<version>_x64-setup.exe` | Run it |
-
-**2. Open it once by hand.** The builds aren't notarized by Apple or code-signed for Windows yet, so the OS blocks the first launch. On a **Mac**, right-click Keystead in Finder and choose **Open**. On **Windows**, click **More info → Run anyway** in SmartScreen.
-
-**3. Set it up** in about two minutes: enter a **master password** twice, write the **Secret Key** on paper and confirm its last 4 characters, then scan the **QR code** with an authenticator app and enter the 6-digit code.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-setup-dark.webp">
+  <img src="site/assets/shots/diagram-setup.webp" alt="First-time setup: 1 enter a master password twice. 2 write the Secret Key on paper and confirm its last 4 characters. 3 scan the QR code with an authenticator app and enter the 6-digit code">
+</picture>
 
 > [!IMPORTANT]
-> **Keep the Secret Key paper and the OTP key away from the computer.** They're the only way back in after you change computers or lose your phone.
-
-### Check that the download is genuine (recommended)
-
-Someone could re-upload Keystead with malware inside, so every release ships `SHA256SUMS` and its signature `SHA256SUMS.sig`. Put the downloaded files in one folder, get this repository (**Code → Download ZIP** or `git clone`), and run:
-
-```sh
-scripts/verify-release.sh ~/Downloads/keystead-v0.10.0
-```
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.0
-```
-
-If it prints `모두 확인했습니다` (all verified), the files are genuine. A file it couldn't check, or one that isn't in the list, makes it fail. From v0.9.0 the signed list also carries the version, so it fails when that differs from the folder name (`keystead-v0.10.0`) or the version you pass as the second argument: an older release can't be passed off as the latest. Public keys are in [.github/release-signing/](.github/release-signing/):
-
-| Key | Fingerprint | Releases |
-| --- | --- | --- |
-| Second Mac Secure Enclave key | `SHA256:nOJ0nwGmV/QysocCznw0uqqtTh7auiAS8fI6Rl6gHyQ` | v0.9.1 on. Same setup as the laptop key, in another developer Mac's Secure Enclave |
-| Laptop Secure Enclave key | `SHA256:AQwd7gTjutxsdxShSYdAQoP+qquJb1K7X8AofRSubAU` | v0.8.0 on. The key never leaves the developer's Mac Secure Enclave and every signature needs Touch ID |
-| Previous laptop key | `SHA256:U6EENbTlPu90iiZSQjBSImelxY60hD9BujDdZLhk8E8` | v0.5.3 – v0.7.0. Not accepted from 2026-11-06 |
-| CI key | `SHA256:haNkzmNl/aFJ/FKWVIBcqGHoHASlxSDlGGcNnhb8HbA` | Was for GitHub Actions builds. Not accepted from 2026-11-09 |
-| Previous key | `SHA256:FjJfSvHqxzn5u+Z4cipjFMkOqINdKrHPBrIj8wC6HVY` | v0.2.2 – v0.5.2. Not accepted from 2026-11-06 |
-
-Only open Keystead from this repository's [releases](https://github.com/leeahwi/keystead/releases).
-
-> [!WARNING]
-> The Windows app is built and format-checked but hasn't been run on a real Windows PC yet — that includes the quick search window, Windows Hello and the tray icon.
+> **Keep the Secret Key paper away from the computer.** If you lose it, not even the developer can open your vault.
 
 ## What you can do
 
-**Find it from anywhere.** In the browser, press <kbd>⇧⌥Space</kbd> (Windows <kbd>Alt+Shift+Space</kbd>) and a small quick search window appears. Type a few letters and <kbd>↵</kbd> copies the password.
+| Feature | How it helps |
+| --- | --- |
+| **Quick search** | Find an entry from any app. If locked, unlock right there |
+| **Fingerprint and face** | Unlock with Touch ID or Windows Hello |
+| **Several computers** | Keep the vault file in a folder such as iCloud Drive and share it |
+| **Spaces** | Split work and personal |
+| **Generator and check** | Make passwords; get told about weak or reused ones |
+| **One-time codes** | Shows a site's 6-digit OTP |
+| **Login method** | Note Google, Kakao and other linked logins |
 
-<img src="site/assets/gifs/quick-search.gif" width="640" alt="Quick search: open it with the shortcut, type a few letters, the entry is picked and Enter copies the password">
+> [!NOTE]
+> The Windows app hasn't been fully checked on a real PC yet. Please report anything odd in [Issues](https://github.com/leeahwi/keystead/issues).
 
-**Unlock it right there.** If the vault is locked, quick search asks for Touch ID · Windows Hello (or the master password) and the phone code, then goes straight to search — no detour to the main window.
+## How it protects you
 
-<img src="site/assets/gifs/quick-unlock.gif" width="640" alt="Unlocking inside quick search: the master password, then the 6-digit phone code, then the search box">
+The vault is one encrypted file, using Argon2id and AES-256-GCM.
 
-**Fingerprint or face.** Touch ID on Mac, Windows Hello (fingerprint, face or PIN) on Windows. The password is asked again after 3 days or a restart. Optional **Touch ID only / Windows Hello only** skips the phone code (off by default; turning it on asks for the master password).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-where-dark.webp">
+  <img src="site/assets/shots/diagram-where.webp" alt="What's where: the master password in your head, the Secret Key on paper, the authenticator on your phone, the locked vault file on your computer. No server or account">
+</picture>
 
-**Spaces.** Work, Personal, Other or your own, switched with <kbd>⌘1</kbd>–<kbd>⌘9</kbd>.
+**What it can't stop**
 
-**Generate, and see codes.** Passwords (16 characters by default) with strength in bits; live 6-digit site codes with time left.
+- A computer already controlled by malware
+- A computer left unlocked while you're away
+- Another app reading the clipboard during the few seconds after you copy
+- Someone who has the file, the password and the Secret Key. The phone code is checked by the app, so it can't stop that
 
-**Note how you sign in.** The site's own password and/or Google · Naver · Kakao · Apple and other providers, with the linked account. The Google account's card lists every site that signs in with it.
+<details>
+<summary><b>What it blocks, and how</b></summary>
 
-**Spot weak passwords.** Weak and reused passwords, checked on this machine only, with a fix right there.
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-encryption-dark.webp">
+  <img src="site/assets/shots/diagram-encryption.webp" alt="How the vault opens: the master password is stretched with Argon2id and combined with the Secret Key through HKDF-SHA256 into the unlock key, which recovers the vault key that opens the contents with AES-256-GCM">
+</picture>
+
+| Threat | Defense |
+| --- | --- |
+| Password guessing | Argon2id (512 MiB of memory). Files with weaker settings are refused |
+| Leaked file | A 128-bit Secret Key is part of the key, together with the password |
+| Reading the contents | AES-256-GCM. Titles, addresses and notes are encrypted too |
+| Editing the file | Changing one character stops it from opening |
+| Swapping in an old file | You're warned if the file is older than the last one opened |
+| Repeated failures | The wait grows from the 3rd try (up to 15 minutes) |
+| Clipboard | Cleared after a set time and marked to stay out of clipboard history |
+| Walking away | Locks on sleep, screen lock or after a set time |
+| Fingerprint and face | Asks for the password after 3 days or a restart. Windows Hello also accepts the PIN |
+| Fake downloads | Every release is signed |
+
+</details>
+
+## Backup, move, restore
+
+The vault is one file, so that file is all you need to keep.
+
+<details>
+<summary><b>Back up and move to another computer</b></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-backup-dark.webp">
+  <img src="site/assets/shots/diagram-backup.webp" alt="Back up two things: the vault file (vault.svlt) and the Secret Key paper. The app also keeps the last 10 saved versions">
+</picture>
+
+Back up with Settings → **금고 파일 따로 저장** (save a copy). To share between computers, pick the same folder in Settings → **금고 파일 위치** (vault location). To just move:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-move-dark.webp">
+  <img src="site/assets/shots/diagram-move.webp" alt="Moving in four steps: 1 copy vault.svlt from the old computer. 2 install Keystead on the new one. 3 put vault.svlt in .securevault in your home folder. 4 open it with the Secret Key, master password and phone code">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Restore, or if you lose something</b></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-restore-dark.webp">
+  <img src="site/assets/shots/diagram-restore.webp" alt="Restore: pick a version in Settings. If the app won't open, copy a version from backups over vault.svlt">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-lost-dark.webp">
+  <img src="site/assets/shots/diagram-lost.webp" alt="If you lose something: write the Secret Key again from the emergency kit, reopen on a new computer with the paper and a file backup, re-register the phone. A lost master password can't be recovered">
+</picture>
+
+If you see **마지막으로 연 것보다 오래된 금고예요** (older than the last one opened) and you didn't restore anything, choose **열지 않기** (don't open) and check the file.
+
+</details>
+
+## More
+
+<details>
+<summary><b>Check that the download is genuine</b></summary>
+
+<br>
+
+Put the downloaded files in one folder, download this repository, and run:
+
+```sh
+scripts/verify-release.sh ~/Downloads/keystead-v0.10.1
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.1
+```
+
+`모두 확인했습니다` (all verified) means the files are genuine. It fails if the folder's version differs from the signed one. Don't open files from anywhere but this repository's [releases](https://github.com/leeahwi/keystead/releases). Public keys are in [.github/release-signing/](.github/release-signing/).
+
+| Key | Fingerprint | Releases |
+| --- | --- | --- |
+| Second Mac Secure Enclave key | `SHA256:nOJ0nwGmV/QysocCznw0uqqtTh7auiAS8fI6Rl6gHyQ` | v0.9.1 on |
+| Laptop Secure Enclave key | `SHA256:AQwd7gTjutxsdxShSYdAQoP+qquJb1K7X8AofRSubAU` | v0.8.0 on |
+| Previous laptop key | `SHA256:U6EENbTlPu90iiZSQjBSImelxY60hD9BujDdZLhk8E8` | v0.5.3 – v0.7.0 (no longer accepted) |
+| CI key | `SHA256:haNkzmNl/aFJ/FKWVIBcqGHoHASlxSDlGGcNnhb8HbA` | Not accepted from 2026-11-09 |
+| Previous key | `SHA256:FjJfSvHqxzn5u+Z4cipjFMkOqINdKrHPBrIj8wC6HVY` | v0.2.2 – v0.5.2 (no longer accepted) |
+
+</details>
 
 <details>
 <summary><b>Shortcuts</b></summary>
@@ -106,85 +176,32 @@ Only open Keystead from this repository's [releases](https://github.com/leeahwi/
 
 | Action | macOS | Windows |
 | --- | --- | --- |
-| Quick search (from any app) | <kbd>⇧⌥Space</kbd> | <kbd>Alt+Shift+Space</kbd> |
-| Search box | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
-| All / space 1–9 | <kbd>⌘0</kbd> / <kbd>⌘1</kbd>–<kbd>⌘9</kbd> | <kbd>Ctrl+0</kbd> / <kbd>Ctrl+1</kbd>–<kbd>Ctrl+9</kbd> |
-| Copy password | <kbd>⇧⌘C</kbd> or <kbd>↵</kbd> | <kbd>Ctrl+Shift+C</kbd> or <kbd>Enter</kbd> |
-| Copy username | <kbd>⌘B</kbd> | <kbd>Ctrl+B</kbd> |
+| Quick search | <kbd>⇧⌥Space</kbd> | <kbd>Alt+Shift+Space</kbd> |
+| Search field | <kbd>⌘F</kbd> | <kbd>Ctrl+F</kbd> |
+| All · spaces | <kbd>⌘0</kbd> · <kbd>⌘1–9</kbd> | <kbd>Ctrl+0</kbd> · <kbd>Ctrl+1–9</kbd> |
+| Copy password · username | <kbd>⇧⌘C</kbd> · <kbd>⌘B</kbd> | <kbd>Ctrl+Shift+C</kbd> · <kbd>Ctrl+B</kbd> |
 | New · edit | <kbd>⌘N</kbd> · <kbd>⌘E</kbd> | <kbd>Ctrl+N</kbd> · <kbd>Ctrl+E</kbd> |
-| Lock now | <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
+| Lock | <kbd>⌘L</kbd> | <kbd>Ctrl+L</kbd> |
 
-Closing the window keeps Keystead running (Dock on Mac, notification area on Windows), so the shortcut always works. Quit with <kbd>⌘Q</kbd> on Mac, or “Keystead 끝내기” from the tray icon on Windows.
-
-</details>
-
-## How it protects you
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/shots/diagram-encryption-dark.webp">
-  <img src="site/assets/shots/diagram-encryption.webp" alt="How the vault opens: Argon2id stretches the master password, HKDF-SHA256 combines it with the Secret Key into the key-encryption key, which unwraps a random 256-bit vault key that opens the AES-256-GCM contents. The app checks the phone code first">
-</picture>
-
-| Threat | Defense |
-| --- | --- |
-| Password guessing | Argon2id costs 512 MiB and about 0.6 s per guess (Apple M series). Files with weaker settings are refused |
-| Leaked file | The Secret Key is mixed into the key (1Password-style 2SKD), so even a weak password can't be brute-forced |
-| Reading contents | AES-256-GCM with a fresh nonce on every save. Titles, URLs, notes and space names are all encrypted |
-| Tampering | The whole header is bound as GCM associated data; one changed byte and the file won't open |
-| Rollback | A save counter is also kept in the Keychain; if the file actually opened is older, you're warned |
-| After a password leak | Changing the master password also makes a new vault key, and backups that open with the old password are deleted |
-| Touch ID · Windows Hello (optional) | The unlock key is sealed to a Secure Enclave key / a key derived from a Windows Hello signature. The password is asked again after 3 days or a restart. Those rules and the “… only” choice are bound by an HMAC keyed from the vault key, so editing files can't change them. Windows Hello includes the **Windows PIN** |
-| Memory and screen | Secrets are wiped after use, debugger attach and core dumps are blocked, windows ask the OS to be left out of screenshots (not every capture tool honours it) |
-| Clipboard | Cleared after the set time and flagged so clipboard history and cloud clipboard skip it |
-| Walking away | Locks on sleep, screen lock, user switch and idle — and 12 hours after unlocking, whatever else happens |
-| Fake releases | Signed hashes. The signing key lives in the developer's Mac Secure Enclave and every signature needs Touch ID |
-
-A full security review (crypto design, both apps, distribution) was done in November 2026; what it found was fixed in 0.8.0.
-
-> [!CAUTION]
-> **What it can't protect against:** a computer already taken over by malware (including a program running as you that asks for your fingerprint), an unlocked computer left unattended, and other apps reading the clipboard during the few seconds a value is there. The phone code is an extra step in the app, not encryption; the Secret Key is the real second factor against a leaked file.
-
-## Backup, move, restore
-
-**There is one file to back up**: `~/.securevault/vault.svlt` (Windows `%USERPROFILE%\.securevault\vault.svlt`). It's already encrypted, so any USB stick, disk or cloud folder is fine. Keep the Secret Key paper somewhere else.
-
-<details>
-<summary><b>Move to another computer</b> (Mac ↔ Windows works the same way)</summary>
-
-<br>
-
-1. Install Keystead on the new computer but don't open it yet.
-2. Put `vault.svlt` into `~/.securevault/` (Windows `%USERPROFILE%\.securevault\`).
-3. Open Keystead and enter the Secret Key, your master password and the phone code.
-
-If you see the new-vault setup, quit without continuing and start again from step 2. Don't edit the same vault on two computers; changes aren't merged.
+Closing the window keeps the app running. To quit: <kbd>⌘Q</kbd> on Mac, or the notification-area icon on Windows.
 
 </details>
 
 <details>
-<summary><b>Restore an older version</b></summary>
+<summary><b>Remove the app and its data</b></summary>
 
 <br>
 
-Settings → **예전 상태로 되돌리기** (go back to an earlier state), pick a version and enter the master password it was saved with. If the app won't open: quit it, move the current `vault.svlt` aside, copy the version you want from `backups/` to `vault.svlt`, and choose **그래도 열기** (open anyway) on the old-file warning. If that warning appears without you restoring anything, someone may have swapped the file: choose **열지 않기** (don't open).
+| | macOS | Windows |
+| --- | --- | --- |
+| App | Move Keystead to the Trash | Uninstall in Settings → Apps |
+| Vault and settings | Delete `~/.securevault/` | Delete `%USERPROFILE%\.securevault\` |
+| Secret Key | Delete the `securevault` items in Keychain Access | Delete the `securevault` items in Credential Manager |
 
 </details>
 
-| Lost | What you can do |
-| --- | --- |
-| Secret Key paper | With the computer: Settings → Emergency kit, and write it again |
-| The computer | With the paper and a file backup: same as moving to a new computer |
-| Phone, OTP key written down | Add the key to an authenticator on the new phone |
-| Master password | No way to recover |
+## Contact
 
-## Privacy
+Report problems in [Issues](https://github.com/leeahwi/keystead/issues), and security problems through the [security policy](SECURITY.md).
 
-Keystead collects nothing: no account, server, analytics, crash reporting, update check or ads, and neither app has code that connects to the internet. A browser opens only when you click **열기** (open) on an entry (http/https only).
-
-## Reports
-
-Bugs: [issues](https://github.com/leeahwi/keystead/issues). Security problems: privately, per the [security policy](SECURITY.md).
-
-This repository holds the releases, the website and the tools to verify downloads. The app is under the [Apache License 2.0](LICENSE); third-party notices are in [NOTICE](NOTICE).
-
-<div align="center"><br><sub>© 2026 leeAhwi</sub></div>
+Keystead collects nothing. This repository holds releases, the website and the verification scripts only. [Apache License 2.0](LICENSE) · [NOTICE](NOTICE) · © 2026 leeAhwi
