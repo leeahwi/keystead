@@ -150,11 +150,11 @@ If you see **마지막으로 연 것보다 오래된 금고예요** (older than 
 Put the downloaded files in one folder, download this repository, and run:
 
 ```sh
-scripts/verify-release.sh ~/Downloads/keystead-v0.10.1
+scripts/verify-release.sh ~/Downloads/keystead-v0.10.2
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.1
+powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.2
 ```
 
 `모두 확인했습니다` (all verified) means the files are genuine. It fails if the folder's version differs from the signed one. Don't open files from anywhere but this repository's [releases](https://github.com/leeahwi/keystead/releases). Public keys are in [.github/release-signing/](.github/release-signing/).

@@ -150,11 +150,11 @@ macOS 14 이상 · Windows 10/11
 받은 파일을 한 폴더에 모으고, 이 저장소를 내려받아 확인 스크립트를 실행해요.
 
 ```sh
-scripts/verify-release.sh ~/Downloads/keystead-v0.10.1
+scripts/verify-release.sh ~/Downloads/keystead-v0.10.2
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.1
+powershell -ExecutionPolicy Bypass -File scripts\verify-release.ps1 -Dir $HOME\Downloads\keystead-v0.10.2
 ```
 
 `모두 확인했습니다`가 나오면 진짜예요. 폴더 이름의 버전이 서명된 버전과 다르면 실패해요. 이 저장소의 [릴리스](https://github.com/leeahwi/keystead/releases)가 아닌 곳에서 받은 파일은 열지 마세요. 공개 키는 [.github/release-signing/](.github/release-signing/)에 있어요.
